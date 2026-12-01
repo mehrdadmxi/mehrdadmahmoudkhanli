@@ -25,3 +25,8 @@ test('generatePortfolioReply returns project order steps without fixed pricing',
   assert.match(reply, /هیچ قیمت ثابتی/);
   assert.match(reply, /botformweb\.pages\.dev/);
 });
+
+test('generatePortfolioReply returns QuotePro invoice app on invoice queries', () => {
+  const reply = generatePortfolioReply('نمونه کار صدور پیشفاکتور و فاکتور رسمی دارید؟');
+  assert.match(reply, /quotepro\.ir/);
+});

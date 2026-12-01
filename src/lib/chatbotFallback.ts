@@ -7,6 +7,21 @@ export function generatePortfolioReply(userMessage: string): string {
   const query = userMessage.toLowerCase();
 
   if (
+    query.includes('فاکتور') ||
+    query.includes('پیشفاکتور') ||
+    query.includes('پیش‌فاکتور') ||
+    query.includes('quotepro')
+  ) {
+    return `در حوزه **وب‌اپلیکیشن‌های کاربردی و مالی کسب‌وکار**:
+
+• **وب‌اپلیکیشن صدور پیش‌فاکتور و فاکتور رسمی (QuotePro)**
+• آدرس مستقیم: https://quotepro.ir/
+• قابلیت‌ها: صدور سریع پیش‌فاکتور و فاکتور رسمی، محاسبه خودکار اقلام و مالیات، و خروجی استاندارد برای کسب‌وکارها و شرکت‌ها.
+
+اگر نیاز به سامانه اختصاصی یا وب‌اپلیکیشن مشابه برای کسب‌وکار خود دارید، می‌توانید از طریق https://botformweb.pages.dev/ یا شماره **09147960679** در ارتباط باشید.`;
+  }
+
+  if (
     query.includes('ربات') ||
     query.includes('تلگرام') ||
     query.includes('نمونه') ||
@@ -104,6 +119,7 @@ export function generatePortfolioReply(userMessage: string): string {
 • **طراحی ربات‌های پیشرفته تلگرام** (فروشگاهی، رزرو نوبت، دانلود و پشتیبانی)
 • **اتوماسیون هوشمند کسب‌وکار با n8n و هوش مصنوعی**
 • **تحلیل تکنیکال چندتایم‌فریمی بازارهای مالی** (نمونه کار: https://aurumai.ai.studio/)
+• **وب‌اپلیکیشن صدور پیش‌فاکتور و فاکتور رسمی** (نمونه کار: https://quotepro.ir/)
 • **توسعه وب‌سایت‌های سه‌بعدی تعاملی با Three.js**
 
 🌐 وب‌سایت ثبت سفارش و نمونه‌کارها: https://botformweb.pages.dev/
