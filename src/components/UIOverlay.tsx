@@ -289,6 +289,29 @@ export const UIOverlay: React.FC = () => {
       >
         {TABS.map((tab) => {
           const isActive = tab.id === activeTab;
+          if (tab.id === 'blog') {
+            return (
+              <a
+                key={tab.id}
+                href="/blog"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleSelectTab(tab.id);
+                }}
+                className="cursor-pointer transition-colors duration-150 rounded-[2px] inline-block no-underline"
+                style={{
+                  backgroundColor: isActive ? '#e6e6e6' : 'var(--chip)',
+                  color: isActive ? '#000000' : '#cfcfcf',
+                  padding: '5px 10px',
+                  fontSize: '11px',
+                  lineHeight: 1.4,
+                  fontWeight: isActive ? 600 : 400,
+                }}
+              >
+                {tab.label}
+              </a>
+            );
+          }
           return (
             <button
               key={tab.id}
@@ -380,19 +403,37 @@ export const UIOverlay: React.FC = () => {
       >
         {/* Mobile Tab Filter Bar */}
         <div className="flex md:hidden flex-wrap gap-1.5 mb-3 pb-2 border-b border-[#2a2a2a] bg-black/60 backdrop-blur-sm sticky top-0 z-20">
-          {TABS.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => handleSelectTab(tab.id)}
-              className={`px-2.5 py-1 text-[11px] rounded transition-colors ${
-                activeTab === tab.id
-                  ? 'bg-white text-black font-semibold'
-                  : 'bg-[#1c1c1c] text-[#cfcfcf]'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+          {TABS.map((tab) =>
+            tab.id === 'blog' ? (
+              <a
+                key={tab.id}
+                href="/blog"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleSelectTab(tab.id);
+                }}
+                className={`px-2.5 py-1 text-[11px] rounded transition-colors no-underline ${
+                  activeTab === tab.id
+                    ? 'bg-white text-black font-semibold'
+                    : 'bg-[#1c1c1c] text-[#cfcfcf]'
+                }`}
+              >
+                {tab.label}
+              </a>
+            ) : (
+              <button
+                key={tab.id}
+                onClick={() => handleSelectTab(tab.id)}
+                className={`px-2.5 py-1 text-[11px] rounded transition-colors ${
+                  activeTab === tab.id
+                    ? 'bg-white text-black font-semibold'
+                    : 'bg-[#1c1c1c] text-[#cfcfcf]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            )
+          )}
         </div>
 
         {/* Mobile Quick Portal Link */}
@@ -592,10 +633,10 @@ export const UIOverlay: React.FC = () => {
             </section>
           )}
 
-          {/* Section: وبلاگ و مقالات سئو */}
-          {(activeTab === 'all' || activeTab === 'blog') && (
+          {/* Section: وبلاگ و مقالات سئو (مجزا از خلاصه رزومه) */}
+          {activeTab === 'blog' && (
             <BlogSection
-              expanded={activeTab === 'blog'}
+              expanded
               activeSlug={selectedArticle?.slug ?? null}
               onSelectArticle={handleOpenArticle}
               onOpenBlogIndex={() => handleSelectTab('blog')}
