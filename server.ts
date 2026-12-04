@@ -113,6 +113,7 @@ Username: @CustomerrServiceBot
 وب‌سایت ثبت سفارش و نمونه‌کارها (BotForm): https://botformweb.pages.dev/
 نمونه کار تحلیل چندتایم‌فریمی XAUUSD (AurumAI): https://aurumai.ai.studio/
 وب‌اپلیکیشن صدور پیش‌فاکتور و فاکتور رسمی (QuotePro): https://quotepro.ir/
+وبلاگ مقالات تخصصی و سئو: https://mehrdadmahmoudkhanli.ir/blog
 https://t.me/Filesavebox_bot
 https://t.me/Musicdownloadfindebot
 https://t.me/Appfinderrbot

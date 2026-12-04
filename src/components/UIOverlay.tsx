@@ -1,5 +1,14 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CollaborationModal } from './CollaborationModal';
+import { BlogSection } from './BlogSection';
+import { BlogArticleModal } from './BlogArticleModal';
+import {
+  type BlogArticle,
+  extractBlogSlugFromPath,
+  getBlogArticleBySlug,
+  isBlogPath,
+} from '../data/blogArticles';
+import { syncDocumentSeo } from '../lib/seo';
 
 interface ProjectItem {
   id: string;
@@ -84,6 +93,7 @@ const TABS = [
   { id: 'experience', label: 'سوابق کاری' },
   { id: 'skills', label: 'تخصص‌ها و مهارت‌ها' },
   { id: 'projects', label: 'پروژه‌ها و دستاوردها' },
+  { id: 'blog', label: 'وبلاگ' },
   { id: 'education', label: 'تحصیلات و زبان‌ها' },
   { id: 'contact', label: 'ارتباط مستقیم' },
 ];
@@ -94,12 +104,84 @@ const STAR_POINTS = Array.from({ length: 16 }, (_, i) => {
   return `${(20 + r * Math.cos(angle)).toFixed(2)},${(20 + r * Math.sin(angle)).toFixed(2)}`;
 }).join(' ');
 
+function getInitialRouteState(): { tab: string; article: BlogArticle | null } {
+  if (typeof window === 'undefined') {
+    return { tab: 'all', article: null };
+  }
+  const pathname = window.location.pathname;
+  const slug = extractBlogSlugFromPath(pathname);
+  if (slug) {
+    const matched = getBlogArticleBySlug(slug);
+    if (matched) {
+      return { tab: 'blog', article: matched };
+    }
+  }
+  if (isBlogPath(pathname)) {
+    return { tab: 'blog', article: null };
+  }
+  return { tab: 'all', article: null };
+}
+
 export const UIOverlay: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<string>('all');
+  const [initialRoute] = useState(getInitialRouteState);
+  const [activeTab, setActiveTab] = useState<string>(initialRoute.tab);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [collabProject, setCollabProject] = useState<ProjectItem | null>(null);
+  const [collabTarget, setCollabTarget] = useState<{
+    project?: ProjectItem;
+    topic: string;
+  } | null>(null);
+  const [selectedArticle, setSelectedArticle] = useState<BlogArticle | null>(
+    initialRoute.article
+  );
   const [showPhotoModal, setShowPhotoModal] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    const currentPath = selectedArticle
+      ? `/blog/${selectedArticle.slug}`
+      : activeTab === 'blog'
+        ? '/blog'
+        : '/';
+    syncDocumentSeo(currentPath);
+  }, [activeTab, selectedArticle]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const next = getInitialRouteState();
+      setActiveTab(next.tab);
+      setSelectedArticle(next.article);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigateHistory = (targetPath: string) => {
+    if (typeof window !== 'undefined' && window.location.pathname !== targetPath) {
+      window.history.pushState({}, '', targetPath);
+    }
+  };
+
+  const handleSelectTab = (tabId: string) => {
+    setActiveTab(tabId);
+    setSelectedArticle(null);
+    if (tabId === 'blog') {
+      navigateHistory('/blog');
+    } else if (typeof window !== 'undefined' && isBlogPath(window.location.pathname)) {
+      navigateHistory('/');
+    }
+  };
+
+  const handleOpenArticle = (article: BlogArticle) => {
+    setSelectedArticle(article);
+    setActiveTab('blog');
+    navigateHistory(`/blog/${article.slug}`);
+  };
+
+  const handleCloseArticle = () => {
+    setSelectedArticle(null);
+    setActiveTab('blog');
+    navigateHistory('/blog');
+  };
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -211,7 +293,7 @@ export const UIOverlay: React.FC = () => {
             <button
               key={tab.id}
               type="button"
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => handleSelectTab(tab.id)}
               className="cursor-pointer transition-colors duration-150 rounded-[2px]"
               style={{
                 backgroundColor: isActive ? '#e6e6e6' : 'var(--chip)',
@@ -230,7 +312,7 @@ export const UIOverlay: React.FC = () => {
 
       {/* Projects Column (Desktop: Right Column underneath tabs) */}
       <div
-        className="list-desktop absolute top-[210px] right-6 bottom-6 w-[340px] overflow-y-auto no-scrollbar hidden md:block pointer-events-auto"
+        className="list-desktop absolute top-[224px] right-6 bottom-6 w-[340px] overflow-y-auto no-scrollbar hidden md:block pointer-events-auto"
       >
         <div className="flex flex-col gap-4">
           {PROJECTS.map((p) => (
@@ -301,7 +383,7 @@ export const UIOverlay: React.FC = () => {
           {TABS.map((tab) => (
             <button
               key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => handleSelectTab(tab.id)}
               className={`px-2.5 py-1 text-[11px] rounded transition-colors ${
                 activeTab === tab.id
                   ? 'bg-white text-black font-semibold'
@@ -508,6 +590,16 @@ export const UIOverlay: React.FC = () => {
                 <li>• طراحی و استقرار سامانه‌های دیجیتال و ابزارهای کاربردی کسب‌وکار</li>
               </ul>
             </section>
+          )}
+
+          {/* Section: وبلاگ و مقالات سئو */}
+          {(activeTab === 'all' || activeTab === 'blog') && (
+            <BlogSection
+              expanded={activeTab === 'blog'}
+              activeSlug={selectedArticle?.slug ?? null}
+              onSelectArticle={handleOpenArticle}
+              onOpenBlogIndex={() => handleSelectTab('blog')}
+            />
           )}
 
           {/* Section: تحصیلات، مدارک و زبان‌ها */}
@@ -726,7 +818,10 @@ export const UIOverlay: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => {
-                    setCollabProject(selectedProject);
+                    setCollabTarget({
+                      project: selectedProject,
+                      topic: selectedProject.title,
+                    });
                     setSelectedProject(null);
                   }}
                   className="px-4 py-2 rounded bg-[#aa88ff] text-black text-[12px] font-semibold hover:bg-white transition-colors cursor-pointer"
@@ -810,17 +905,28 @@ export const UIOverlay: React.FC = () => {
         </div>
       )}
 
+      {/* Blog Article Reader Modal */}
+      <BlogArticleModal
+        article={selectedArticle}
+        onClose={handleCloseArticle}
+        onNavigateArticle={handleOpenArticle}
+        onRequestConsultation={(topic) => {
+          setSelectedArticle(null);
+          setCollabTarget({ topic });
+        }}
+      />
+
       {/* Collaboration Request Modal */}
       <CollaborationModal
-        isOpen={Boolean(collabProject)}
-        projectId={collabProject?.id}
-        projectTitle={collabProject?.title}
-        onClose={() => setCollabProject(null)}
+        isOpen={Boolean(collabTarget)}
+        projectId={collabTarget?.project?.id}
+        projectTitle={collabTarget?.topic}
+        onClose={() => setCollabTarget(null)}
         onBackToProject={() => {
-          if (collabProject) {
-            setSelectedProject(collabProject);
+          if (collabTarget?.project) {
+            setSelectedProject(collabTarget.project);
           }
-          setCollabProject(null);
+          setCollabTarget(null);
         }}
         onToast={showToast}
       />

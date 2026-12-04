@@ -123,6 +123,7 @@ export function generatePortfolioReply(userMessage: string): string {
 • **توسعه وب‌سایت‌های سه‌بعدی تعاملی با Three.js**
 
 🌐 وب‌سایت ثبت سفارش و نمونه‌کارها: https://botformweb.pages.dev/
+📝 وبلاگ و راهنماهای تخصصی: https://mehrdadmahmoudkhanli.ir/blog
 
 اگر قصد سفارش پروژه دارید یا می‌خواهید نمونه‌کارهای فعال را ببینید، بفرمایید در چه حوزه‌ای مایل به راهنمایی هستید؟ همچنین می‌توانید با شماره **09147960679** تماس بگیرید.`;
 }
