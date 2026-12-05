@@ -29,7 +29,7 @@ const PROJECTS: ProjectItem[] = [
     title: 'ربات‌های هوشمند تلگرام',
     subtitle: 'Music Finder · App Finder · رزرو نوبت و خدمات',
     category: 'هوش مصنوعی و بات‌نویسی',
-    videoUrl: 'https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/oraciteslArea.mp4',
+    videoUrl: '/videos/oraciteslArea.mp4',
     tag: 'پروژه‌ها',
     liveUrl: 'https://botformweb.pages.dev/',
     description: 'طراحی و پیاده‌سازی ربات‌های پیشرفته تلگرام برای جستجو و دریافت هوشمند موزیک و نرم‌افزار، همراه با سامانه خودکار رزرو نوبت و مدیریت آنلاین خدمات با اتصال به پایگاه داده MySQL.',
@@ -45,7 +45,7 @@ const PROJECTS: ProjectItem[] = [
     title: 'اتوماسیون چندعاملی با n8n',
     subtitle: 'گردش کار خودکار · وب‌هوک · ایجنت‌های هوشمند',
     category: 'اتوماسیون سازمانی و AI',
-    videoUrl: 'https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/facet-glass-hero.mp4',
+    videoUrl: '/videos/facet-glass-hero.mp4',
     tag: 'پروژه‌ها',
     description: 'توسعه زیرساخت‌های اتوماسیون سازمانی مبتنی بر n8n برای یکپارچه‌سازی سامانه‌ها، پردازش خودکار داده‌های ورودی و همگام‌سازی ابزارهای هوش مصنوعی با فرایندهای کسب‌وکار.',
     achievements: [
@@ -60,7 +60,7 @@ const PROJECTS: ProjectItem[] = [
     title: 'تحلیل تکنیکال بازارهای مالی',
     subtitle: 'سیستم چندتایم‌فریمی · استراتژی و مدیریت ریسک',
     category: 'بازارهای مالی و معاملات',
-    videoUrl: 'https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/stellarmind-hero.mp4',
+    videoUrl: '/videos/stellarmind-hero.mp4',
     tag: 'سوابق کاری',
     description: 'تحلیل تکنیکال ساختار بازارهای بین‌المللی با دیدگاه چندتایم‌فریمی، استخراج سطوح کلیدی، تدوین استراتژی‌های معاملاتی با نسبت ریسک به ریوارد بالا و ژورنال‌نویسی حرفه‌ای.',
     achievements: [
@@ -75,7 +75,7 @@ const PROJECTS: ProjectItem[] = [
     title: 'طراحی و توسعه وبسایت سه بعدی',
     subtitle: 'نمونه کار: https://aurumai.ai.studio/ · پلتفرم تخصصی تحلیل چندتایمفریمی XAUUSD با هوش مصنوعی',
     category: 'طراحی و توسعه وب',
-    videoUrl: 'https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/thedropthroughArea.mp4',
+    videoUrl: '/videos/thedropthroughArea.mp4',
     tag: 'پروژه‌ها',
     liveUrl: 'https://aurumai.ai.studio/',
     description: 'طراحی و توسعه وب‌سایت‌های سه‌بعدی و تعاملی مجهز به هوش مصنوعی. نمونه کار شاخص: پلتفرم تخصصی AurumAI برای تحلیل چندتایم‌فریمی طلا (XAUUSD) با ترکیب رابط کاربری مدرن، گرافیک تعاملی و پردازش هوشمند داده‌های بازار.',
@@ -352,7 +352,10 @@ export const UIOverlay: React.FC = () => {
                   muted
                   loop
                   playsInline
-                  preload="metadata"
+                  preload="auto"
+                  onCanPlay={(e) => {
+                    void e.currentTarget.play().catch(() => {});
+                  }}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
                 />
                 <span
@@ -812,6 +815,10 @@ export const UIOverlay: React.FC = () => {
                 muted
                 loop
                 playsInline
+                preload="auto"
+                onCanPlay={(e) => {
+                  void e.currentTarget.play().catch(() => {});
+                }}
                 className="w-full h-full object-cover"
               />
             </div>
