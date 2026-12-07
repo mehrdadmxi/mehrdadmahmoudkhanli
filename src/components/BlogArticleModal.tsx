@@ -311,6 +311,15 @@ export const BlogArticleModal: React.FC<BlogArticleModalProps> = ({
                       className="text-white underline underline-offset-4 hover:text-[#aa88ff]"
                     >
                       QuotePro
+                    </a>{' '}
+                    و{' '}
+                    <a
+                      href="https://nerkhnama.ai.studio/"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-white underline underline-offset-4 hover:text-[#aa88ff]"
+                    >
+                      Nerkhnama
                     </a>
                     .
                   </p>

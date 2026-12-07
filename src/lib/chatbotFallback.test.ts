@@ -30,3 +30,11 @@ test('generatePortfolioReply returns QuotePro invoice app on invoice queries', (
   const reply = generatePortfolioReply('نمونه کار صدور پیشفاکتور و فاکتور رسمی دارید؟');
   assert.match(reply, /quotepro\.ir/);
 });
+
+test('generatePortfolioReply returns Nerkhnama live gold price app on Iranian gold price queries', () => {
+  const reply = generatePortfolioReply('نمونه کار نمایش لحظه‌ای قیمت طلا در بازار ایران دارید؟');
+  assert.match(reply, /nerkhnama\.ai\.studio/);
+  const byName = generatePortfolioReply('سایت nerkhnama چیست؟');
+  assert.match(byName, /nerkhnama\.ai\.studio/);
+});
+

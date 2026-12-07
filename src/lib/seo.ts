@@ -64,6 +64,7 @@ function buildPersonEntity() {
       'https://botformweb.pages.dev/',
       'https://aurumai.ai.studio/',
       'https://quotepro.ir/',
+      'https://nerkhnama.ai.studio/',
       'https://t.me/CustomerrServiceBot',
     ],
   };
