@@ -645,6 +645,32 @@ export const UIOverlay: React.FC = () => {
                     <span>↗</span>
                   </span>
                 </a>
+
+                <a
+                  href="https://meditime.nova-73c9a2.workers.dev/"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="group flex flex-col gap-1.5 p-2.5 rounded border border-[#aa88ff]/50 bg-[#aa88ff]/[0.08] hover:bg-[#aa88ff]/[0.16] hover:border-[#aa88ff] transition-all"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 w-full">
+                    <div className="text-[12.5px] leading-[1.65] text-white font-medium">
+                      طراحی و توسعه{' '}
+                      <span className="text-[#d8c8ff] font-semibold">
+                        اپلیکیشن مدیریت و یادآوری دارو (MediTime)
+                      </span>
+                    </div>
+                    <span
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#aa88ff] group-hover:bg-white text-black text-[11px] font-semibold font-mono transition-colors shrink-0"
+                      dir="ltr"
+                    >
+                      <span>meditime.nova-73c9a2.workers.dev</span>
+                      <span>↗</span>
+                    </span>
+                  </div>
+                  <p className="text-[11.5px] leading-[1.7] text-[#c7c7d1]">
+                    دستیار هوشمند و دقیق برای مصرف به‌موقع داروها؛ با آلارم تمام‌صفحه همراه با عکس دارو، حالت سالمند با صدای راهنمای فارسی، تقویم شمسی و مدیریت داروهای خانواده.
+                  </p>
+                </a>
               </div>
 
               <ul className="text-[12.5px] leading-[1.8] text-[#dddddd] space-y-1.5 list-inside">

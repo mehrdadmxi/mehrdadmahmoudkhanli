@@ -320,6 +320,15 @@ export const BlogArticleModal: React.FC<BlogArticleModalProps> = ({
                       className="text-white underline underline-offset-4 hover:text-[#aa88ff]"
                     >
                       Nerkhnama
+                    </a>{' '}
+                    و{' '}
+                    <a
+                      href="https://meditime.nova-73c9a2.workers.dev/"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-white underline underline-offset-4 hover:text-[#aa88ff]"
+                    >
+                      MediTime
                     </a>
                     .
                   </p>

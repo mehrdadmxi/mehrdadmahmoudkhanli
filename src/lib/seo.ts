@@ -65,6 +65,7 @@ function buildPersonEntity() {
       'https://aurumai.ai.studio/',
       'https://quotepro.ir/',
       'https://nerkhnama.ai.studio/',
+      'https://meditime.nova-73c9a2.workers.dev/',
       'https://t.me/CustomerrServiceBot',
     ],
   };

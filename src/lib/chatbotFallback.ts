@@ -40,6 +40,22 @@ export function generatePortfolioReply(userMessage: string): string {
   }
 
   if (
+    query.includes('meditime') ||
+    query.includes('دارو') ||
+    query.includes('یادآوری') ||
+    query.includes('یادآور') ||
+    query.includes('سالمند')
+  ) {
+    return `در حوزه **اپلیکیشن‌های سلامت و دستیار هوشمند کاربری**:
+
+• **اپلیکیشن مدیریت و یادآوری دارو (MediTime)**
+• آدرس مستقیم: https://meditime.nova-73c9a2.workers.dev/
+• قابلیت‌ها: دستیار هوشمند و دقیق برای مصرف به‌موقع داروها؛ دارای آلارم تمام‌صفحه همراه با عکس دارو، حالت سالمند با صدای راهنمای فارسی، تقویم شمسی و مدیریت داروهای خانواده.
+
+برای سفارش طراحی اپلیکیشن‌های کاربردی و هوشمند مشابه می‌توانید از طریق https://botformweb.pages.dev/ یا شماره **09147960679** با مهرداد در ارتباط باشید.`;
+  }
+
+  if (
     query.includes('ربات') ||
     query.includes('تلگرام') ||
     query.includes('نمونه') ||
@@ -139,6 +155,7 @@ export function generatePortfolioReply(userMessage: string): string {
 • **اتوماسیون هوشمند کسب‌وکار با n8n و هوش مصنوعی**
 • **تحلیل تکنیکال چندتایم‌فریمی بازارهای مالی** (نمونه کار: https://aurumai.ai.studio/)
 • **نمایش لحظه‌ای قیمت طلا در بازار ایران** (نمونه کار: https://nerkhnama.ai.studio/)
+• **اپلیکیشن مدیریت و یادآوری دارو MediTime** (نمونه کار: https://meditime.nova-73c9a2.workers.dev/)
 • **وب‌اپلیکیشن صدور پیش‌فاکتور و فاکتور رسمی** (نمونه کار: https://quotepro.ir/)
 • **توسعه وب‌سایت‌های سه‌بعدی تعاملی با Three.js**
 

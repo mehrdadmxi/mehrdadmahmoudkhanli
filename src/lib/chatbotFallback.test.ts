@@ -38,3 +38,10 @@ test('generatePortfolioReply returns Nerkhnama live gold price app on Iranian go
   assert.match(byName, /nerkhnama\.ai\.studio/);
 });
 
+test('generatePortfolioReply returns MediTime app on medication reminder queries', () => {
+  const reply = generatePortfolioReply('نمونه کار اپلیکیشن یادآوری دارو دارید؟');
+  assert.match(reply, /meditime\.nova-73c9a2\.workers\.dev/);
+  const byName = generatePortfolioReply('اپلیکیشن meditime چیست؟');
+  assert.match(byName, /آلارم تمام‌صفحه/);
+});
+

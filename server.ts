@@ -114,6 +114,7 @@ Username: @CustomerrServiceBot
 نمونه کار تحلیل چندتایم‌فریمی XAUUSD (AurumAI): https://aurumai.ai.studio/
 وب‌اپلیکیشن صدور پیش‌فاکتور و فاکتور رسمی (QuotePro): https://quotepro.ir/
 نمایش لحظه‌ای قیمت طلا در بازار ایران (Nerkhnama): https://nerkhnama.ai.studio/
+اپلیکیشن مدیریت و یادآوری دارو (MediTime - آلارم تمام‌صفحه با عکس دارو، حالت سالمند با صدای راهنمای فارسی، تقویم شمسی و مدیریت داروهای خانواده): https://meditime.nova-73c9a2.workers.dev/
 وبلاگ مقالات تخصصی و سئو: https://mehrdadmahmoudkhanli.ir/blog
 https://t.me/Filesavebox_bot
 https://t.me/Musicdownloadfindebot
