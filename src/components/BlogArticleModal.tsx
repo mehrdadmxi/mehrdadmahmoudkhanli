@@ -296,7 +296,7 @@ export const BlogArticleModal: React.FC<BlogArticleModalProps> = ({
                     </a>
                     ،{' '}
                     <a
-                      href="https://aurumai.ai.studio/"
+                      href="https://aurumai-73x.pages.dev/"
                       target="_blank"
                       rel="noreferrer noopener"
                       className="text-white underline underline-offset-4 hover:text-[#aa88ff]"

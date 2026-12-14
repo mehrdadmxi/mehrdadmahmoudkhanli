@@ -16,7 +16,7 @@ test('generatePortfolioReply returns n8n automation info on n8n queries', () => 
 
 test('generatePortfolioReply returns XAUUSD/AurumAI info on market queries', () => {
   const reply = generatePortfolioReply('تحلیل طلا xauusd');
-  assert.match(reply, /aurumai\.ai\.studio/);
+  assert.match(reply, /aurumai-73x\.pages\.dev/);
 });
 
 test('generatePortfolioReply returns project order steps without fixed pricing', () => {

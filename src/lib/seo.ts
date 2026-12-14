@@ -62,7 +62,7 @@ function buildPersonEntity() {
     ],
     sameAs: [
       'https://botformweb.pages.dev/',
-      'https://aurumai.ai.studio/',
+      'https://aurumai-73x.pages.dev/',
       'https://quotepro.ir/',
       'https://nerkhnama.ai.studio/',
       'https://meditime.nova-73c9a2.workers.dev/',

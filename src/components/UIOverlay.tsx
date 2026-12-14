@@ -73,14 +73,14 @@ const PROJECTS: ProjectItem[] = [
   {
     id: '3d-web-aurumai',
     title: 'طراحی و توسعه وبسایت سه بعدی',
-    subtitle: 'نمونه کار: https://aurumai.ai.studio/ · پلتفرم تخصصی تحلیل چندتایمفریمی XAUUSD با هوش مصنوعی',
+    subtitle: 'نمونه کار: https://aurumai-73x.pages.dev/ · پلتفرم تخصصی تحلیل چندتایمفریمی XAUUSD با هوش مصنوعی',
     category: 'طراحی و توسعه وب',
     videoUrl: '/videos/thedropthroughArea.mp4',
     tag: 'پروژه‌ها',
-    liveUrl: 'https://aurumai.ai.studio/',
+    liveUrl: 'https://aurumai-73x.pages.dev/',
     description: 'طراحی و توسعه وب‌سایت‌های سه‌بعدی و تعاملی مجهز به هوش مصنوعی. نمونه کار شاخص: پلتفرم تخصصی AurumAI برای تحلیل چندتایم‌فریمی طلا (XAUUSD) با ترکیب رابط کاربری مدرن، گرافیک تعاملی و پردازش هوشمند داده‌های بازار.',
     achievements: [
-      'نمونه کار فعال: https://aurumai.ai.studio/ (پلتفرم تخصصی تحلیل چندتایم‌فریمی XAUUSD با هوش مصنوعی)',
+      'نمونه کار فعال: https://aurumai-73x.pages.dev/ (پلتفرم تخصصی تحلیل چندتایم‌فریمی XAUUSD با هوش مصنوعی)',
       'طراحی رابط کاربری سه‌بعدی، انیمیشن‌های تعاملی و گرافیک WebGL با Three.js',
       'ادغام دستیار هوشمند Gemini و داشبوردهای تحلیلی واکنش‌گرا و مدرن',
     ],
@@ -584,7 +584,7 @@ export const UIOverlay: React.FC = () => {
                 </a>
 
                 <a
-                  href="https://aurumai.ai.studio/"
+                  href="https://aurumai-73x.pages.dev/"
                   target="_blank"
                   rel="noreferrer noopener"
                   className="group flex flex-wrap items-center justify-between gap-2 p-2.5 rounded border border-[#aa88ff]/50 bg-[#aa88ff]/[0.08] hover:bg-[#aa88ff]/[0.16] hover:border-[#aa88ff] transition-all"
@@ -599,7 +599,7 @@ export const UIOverlay: React.FC = () => {
                     className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#aa88ff] group-hover:bg-white text-black text-[11px] font-semibold font-mono transition-colors shrink-0"
                     dir="ltr"
                   >
-                    <span>aurumai.ai.studio</span>
+                    <span>aurumai-73x.pages.dev</span>
                     <span>↗</span>
                   </span>
                 </a>
