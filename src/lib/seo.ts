@@ -66,6 +66,9 @@ function buildPersonEntity() {
       'https://quotepro.ir/',
       'https://nerkhnama.ai.studio/',
       'https://meditime.nova-73c9a2.workers.dev/',
+      'https://urmia-ai.pages.dev',
+      'https://digivcard.mahmudkhanlimehrdad.workers.dev',
+      'https://windowsweb.ir',
       'https://t.me/CustomerrServiceBot',
     ],
   };

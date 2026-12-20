@@ -115,6 +115,9 @@ Username: @CustomerrServiceBot
 وب‌اپلیکیشن صدور پیش‌فاکتور و فاکتور رسمی (QuotePro): https://quotepro.ir/
 نمایش لحظه‌ای قیمت طلا در بازار ایران (Nerkhnama): https://nerkhnama.ai.studio/
 اپلیکیشن مدیریت و یادآوری دارو (MediTime - آلارم تمام‌صفحه با عکس دارو، حالت سالمند با صدای راهنمای فارسی، تقویم شمسی و مدیریت داروهای خانواده): https://meditime.nova-73c9a2.workers.dev/
+هوش مصنوعی اختصاصی و نامحدود (Urmia AI): https://urmia-ai.pages.dev
+کارت ویزیت الکترونیکی اختصاصی (DigiVCard - موقعیت مکانی، شبکه‌های مجازی، QR Code، لینک اختصاصی و جستجو بر اساس فاصله و دسته‌بندی): https://digivcard.mahmudkhanlimehrdad.workers.dev
+ویندوز وب اختصاصی برای هر کاربر (WindowsWeb - ذخیره فایل و تم‌های کلاسیک ۹۸، ۷، ۱۰ و ۱۱): https://windowsweb.ir
 وبلاگ مقالات تخصصی و سئو: https://mehrdadmahmoudkhanli.ir/blog
 https://t.me/Filesavebox_bot
 https://t.me/Musicdownloadfindebot

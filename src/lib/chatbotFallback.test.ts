@@ -45,3 +45,20 @@ test('generatePortfolioReply returns MediTime app on medication reminder queries
   assert.match(byName, /آلارم تمام‌صفحه/);
 });
 
+test('generatePortfolioReply returns Urmia AI on unlimited AI queries', () => {
+  const reply = generatePortfolioReply('هوش مصنوعی اختصاصی و نامحدود دارید؟');
+  assert.match(reply, /urmia-ai\.pages\.dev/);
+});
+
+test('generatePortfolioReply returns DigiVCard on digital business card queries', () => {
+  const reply = generatePortfolioReply('نمونه کار کارت ویزیت الکترونیکی و QR Code دارید؟');
+  assert.match(reply, /digivcard\.mahmudkhanlimehrdad\.workers\.dev/);
+  assert.match(reply, /فاصله و دسته‌بندی/);
+});
+
+test('generatePortfolioReply returns WindowsWeb on web desktop queries', () => {
+  const reply = generatePortfolioReply('ویندوز وب اختصاصی چیست؟');
+  assert.match(reply, /windowsweb\.ir/);
+  assert.match(reply, /۹۸، ۷، ۱۰ و ۱۱/);
+});
+

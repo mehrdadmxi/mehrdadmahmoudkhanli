@@ -51,6 +51,31 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       'دستیار هوشمند و دقیق برای مصرف به‌موقع داروها؛ با آلارم تمام‌صفحه همراه با عکس دارو، حالت سالمند با صدای راهنمای فارسی، تقویم شمسی و مدیریت داروهای خانواده.',
   },
+  {
+    id: 'urmia-ai',
+    titlePrefix: 'طراحی و توسعه',
+    name: 'هوش مصنوعی اختصاصی و نامحدود (Urmia AI)',
+    url: 'https://urmia-ai.pages.dev',
+    domain: 'urmia-ai.pages.dev',
+  },
+  {
+    id: 'digivcard',
+    titlePrefix: 'طراحی و توسعه',
+    name: 'کارت ویزیت الکترونیکی اختصاصی (DigiVCard)',
+    url: 'https://digivcard.mahmudkhanlimehrdad.workers.dev',
+    domain: 'digivcard.mahmudkhanlimehrdad.workers.dev',
+    description:
+      'ساخت کارت ویزیت الکترونیکی اختصاصی با امکان ثبت موقعیت مکانی و تمامی شبکه‌های مجازی، ساخت QR Code و لینک اختصاصی کارت ویزیت دیجیتالی، و امکان جستجو بر اساس فاصله و دسته‌بندی بین کارت‌های ویزیت دیجیتالی.',
+  },
+  {
+    id: 'windowsweb',
+    titlePrefix: 'طراحی و توسعه',
+    name: 'ویندوز وب اختصاصی (WindowsWeb)',
+    url: 'https://windowsweb.ir',
+    domain: 'windowsweb.ir',
+    description:
+      'ویندوز وب اختصاصی برای هر کاربر با امکانات ذخیره فایل و تم‌های کلاسیک ۹۸، ۷، ۱۰ و ۱۱.',
+  },
 ];
 
 const ACHIEVEMENTS: Array<{ before: string; highlight?: string; after?: string }> = [
@@ -233,15 +258,15 @@ export const ProjectsDrawerSection: React.FC<ProjectsDrawerSectionProps> = ({
                     </p>
                   )}
 
-                  <div className="flex items-center justify-between gap-2 pt-0.5 pr-7">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 pr-7">
                     <span className="text-[10.5px] text-[#8f89a3] group-hover:text-[#d8c8ff] transition-colors shrink-0">
                       مشاهده پروژه
                     </span>
                     <span
-                      className="inline-flex items-center gap-1 rounded bg-[#aa88ff]/90 px-2 py-0.5 text-[10px] font-semibold font-mono text-black transition-colors group-hover:bg-white max-w-[75%] truncate"
+                      className="inline-flex items-center gap-1 rounded bg-[#aa88ff]/90 px-2 py-0.5 text-[9.5px] font-semibold font-mono text-black transition-colors group-hover:bg-white max-w-full break-all"
                       dir="ltr"
                     >
-                      <span className="truncate">{project.domain}</span>
+                      <span>{project.domain}</span>
                       <span className="shrink-0">↗</span>
                     </span>
                   </div>

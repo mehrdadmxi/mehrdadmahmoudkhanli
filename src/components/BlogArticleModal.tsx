@@ -330,6 +330,33 @@ export const BlogArticleModal: React.FC<BlogArticleModalProps> = ({
                     >
                       MediTime
                     </a>
+                    ،{' '}
+                    <a
+                      href="https://urmia-ai.pages.dev"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-white underline underline-offset-4 hover:text-[#aa88ff]"
+                    >
+                      Urmia AI
+                    </a>
+                    ،{' '}
+                    <a
+                      href="https://digivcard.mahmudkhanlimehrdad.workers.dev"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-white underline underline-offset-4 hover:text-[#aa88ff]"
+                    >
+                      DigiVCard
+                    </a>{' '}
+                    و{' '}
+                    <a
+                      href="https://windowsweb.ir"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-white underline underline-offset-4 hover:text-[#aa88ff]"
+                    >
+                      WindowsWeb
+                    </a>
                     .
                   </p>
                 </div>

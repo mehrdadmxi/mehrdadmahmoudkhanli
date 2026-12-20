@@ -56,6 +56,52 @@ export function generatePortfolioReply(userMessage: string): string {
   }
 
   if (
+    query.includes('urmia-ai') ||
+    query.includes('urmia ai') ||
+    query.includes('نامحدود') ||
+    query.includes('هوش مصنوعی اختصاصی')
+  ) {
+    return `در حوزه **پلتفرم‌های هوش مصنوعی اختصاصی**:
+
+• **هوش مصنوعی اختصاصی و نامحدود (Urmia AI)**
+• آدرس مستقیم: https://urmia-ai.pages.dev
+
+برای سفارش سامانه‌های هوش مصنوعی اختصاصی مشابه می‌توانید از طریق https://botformweb.pages.dev/ یا شماره **09147960679** با مهرداد در ارتباط باشید.`;
+  }
+
+  if (
+    query.includes('digivcard') ||
+    query.includes('کارت ویزیت') ||
+    query.includes('qr') ||
+    query.includes('دیجیتالی') ||
+    query.includes('الکترونیکی')
+  ) {
+    return `در حوزه **کارت ویزیت دیجیتال و ابزارهای شبکه‌سازی**:
+
+• **ساخت کارت ویزیت الکترونیکی اختصاصی (DigiVCard)**
+• آدرس مستقیم: https://digivcard.mahmudkhanlimehrdad.workers.dev
+• قابلیت‌ها: ثبت موقعیت مکانی و تمامی شبکه‌های مجازی، ساخت QR Code و لینک اختصاصی کارت ویزیت دیجیتالی، و امکان جستجو بر اساس فاصله و دسته‌بندی بین کارت‌های ویزیت دیجیتالی.
+
+برای سفارش سامانه‌های مشابه می‌توانید از طریق https://botformweb.pages.dev/ یا شماره **09147960679** با مهرداد در ارتباط باشید.`;
+  }
+
+  if (
+    query.includes('windowsweb') ||
+    query.includes('ویندوز وب') ||
+    query.includes('ویندوزوب') ||
+    query.includes('تم های کلاسیک') ||
+    query.includes('تم‌های کلاسیک')
+  ) {
+    return `در حوزه **وب‌اپلیکیشن‌های تعاملی و دسکتاپ تحت وب**:
+
+• **ویندوز وب اختصاصی (WindowsWeb)**
+• آدرس مستقیم: https://windowsweb.ir
+• قابلیت‌ها: محیط ویندوز وب اختصاصی برای هر کاربر با امکانات ذخیره فایل و تم‌های کلاسیک ۹۸، ۷، ۱۰ و ۱۱.
+
+برای سفارش پروژه‌های خلاقانه تحت وب می‌توانید از طریق https://botformweb.pages.dev/ یا شماره **09147960679** با مهرداد در ارتباط باشید.`;
+  }
+
+  if (
     query.includes('ربات') ||
     query.includes('تلگرام') ||
     query.includes('نمونه') ||
@@ -156,6 +202,9 @@ export function generatePortfolioReply(userMessage: string): string {
 • **تحلیل تکنیکال چندتایم‌فریمی بازارهای مالی** (نمونه کار: https://aurumai-73x.pages.dev/)
 • **نمایش لحظه‌ای قیمت طلا در بازار ایران** (نمونه کار: https://nerkhnama.ai.studio/)
 • **اپلیکیشن مدیریت و یادآوری دارو MediTime** (نمونه کار: https://meditime.nova-73c9a2.workers.dev/)
+• **هوش مصنوعی اختصاصی و نامحدود** (نمونه کار: https://urmia-ai.pages.dev)
+• **کارت ویزیت الکترونیکی اختصاصی DigiVCard** (نمونه کار: https://digivcard.mahmudkhanlimehrdad.workers.dev)
+• **ویندوز وب اختصاصی WindowsWeb** (نمونه کار: https://windowsweb.ir)
 • **وب‌اپلیکیشن صدور پیش‌فاکتور و فاکتور رسمی** (نمونه کار: https://quotepro.ir/)
 • **توسعه وب‌سایت‌های سه‌بعدی تعاملی با Three.js**
 
