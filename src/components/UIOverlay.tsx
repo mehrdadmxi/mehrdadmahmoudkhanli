@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { CollaborationModal } from './CollaborationModal';
 import { BlogSection } from './BlogSection';
 import { BlogArticleModal } from './BlogArticleModal';
+import { ProjectsDrawerSection } from './ProjectsDrawerSection';
 import {
   type BlogArticle,
   extractBlogSlugFromPath,
@@ -553,134 +554,7 @@ export const UIOverlay: React.FC = () => {
 
           {/* Section: پروژه‌ها و دستاوردها */}
           {(activeTab === 'all' || activeTab === 'projects') && (
-            <section>
-              <h2
-                className="text-[12px] mb-2.5 font-medium tracking-[0.02em]"
-                style={{ color: 'var(--accent)' }}
-              >
-                [ پروژه‌ها و دستاوردها ]
-              </h2>
-
-              <div className="space-y-2 mb-3">
-                <a
-                  href="https://botformweb.pages.dev/"
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="group flex flex-wrap items-center justify-between gap-2 p-2.5 rounded border border-[#aa88ff]/50 bg-[#aa88ff]/[0.08] hover:bg-[#aa88ff]/[0.16] hover:border-[#aa88ff] transition-all"
-                >
-                  <div className="text-[12.5px] leading-[1.65] text-white font-medium">
-                    طراحی و توسعه{' '}
-                    <span className="text-[#d8c8ff] font-semibold">
-                      وب‌سایت سه‌بعدی ثبت سفارش و نمونه‌کارها (BotForm)
-                    </span>
-                  </div>
-                  <span
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#aa88ff] group-hover:bg-white text-black text-[11px] font-semibold font-mono transition-colors shrink-0"
-                    dir="ltr"
-                  >
-                    <span>botformweb.pages.dev</span>
-                    <span>↗</span>
-                  </span>
-                </a>
-
-                <a
-                  href="https://aurumai-73x.pages.dev/"
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="group flex flex-wrap items-center justify-between gap-2 p-2.5 rounded border border-[#aa88ff]/50 bg-[#aa88ff]/[0.08] hover:bg-[#aa88ff]/[0.16] hover:border-[#aa88ff] transition-all"
-                >
-                  <div className="text-[12.5px] leading-[1.65] text-white font-medium">
-                    طراحی و پیاده‌سازی{' '}
-                    <span className="text-[#d8c8ff] font-semibold">
-                      سیستم تحلیل تکنیکال چندتایم‌فریمی XAUUSD (AurumAI)
-                    </span>
-                  </div>
-                  <span
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#aa88ff] group-hover:bg-white text-black text-[11px] font-semibold font-mono transition-colors shrink-0"
-                    dir="ltr"
-                  >
-                    <span>aurumai-73x.pages.dev</span>
-                    <span>↗</span>
-                  </span>
-                </a>
-
-                <a
-                  href="https://quotepro.ir/"
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="group flex flex-wrap items-center justify-between gap-2 p-2.5 rounded border border-[#aa88ff]/50 bg-[#aa88ff]/[0.08] hover:bg-[#aa88ff]/[0.16] hover:border-[#aa88ff] transition-all"
-                >
-                  <div className="text-[12.5px] leading-[1.65] text-white font-medium">
-                    طراحی و توسعه{' '}
-                    <span className="text-[#d8c8ff] font-semibold">
-                      وب‌اپلیکیشن صدور پیش‌فاکتور و فاکتور رسمی (QuotePro)
-                    </span>
-                  </div>
-                  <span
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#aa88ff] group-hover:bg-white text-black text-[11px] font-semibold font-mono transition-colors shrink-0"
-                    dir="ltr"
-                  >
-                    <span>quotepro.ir</span>
-                    <span>↗</span>
-                  </span>
-                </a>
-
-                <a
-                  href="https://nerkhnama.ai.studio/"
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="group flex flex-wrap items-center justify-between gap-2 p-2.5 rounded border border-[#aa88ff]/50 bg-[#aa88ff]/[0.08] hover:bg-[#aa88ff]/[0.16] hover:border-[#aa88ff] transition-all"
-                >
-                  <div className="text-[12.5px] leading-[1.65] text-white font-medium">
-                    طراحی و توسعه{' '}
-                    <span className="text-[#d8c8ff] font-semibold">
-                      وب‌اپلیکیشن نمایش لحظه‌ای قیمت طلا در بازار ایران (Nerkhnama)
-                    </span>
-                  </div>
-                  <span
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#aa88ff] group-hover:bg-white text-black text-[11px] font-semibold font-mono transition-colors shrink-0"
-                    dir="ltr"
-                  >
-                    <span>nerkhnama.ai.studio</span>
-                    <span>↗</span>
-                  </span>
-                </a>
-
-                <a
-                  href="https://meditime.nova-73c9a2.workers.dev/"
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="group flex flex-col gap-1.5 p-2.5 rounded border border-[#aa88ff]/50 bg-[#aa88ff]/[0.08] hover:bg-[#aa88ff]/[0.16] hover:border-[#aa88ff] transition-all"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2 w-full">
-                    <div className="text-[12.5px] leading-[1.65] text-white font-medium">
-                      طراحی و توسعه{' '}
-                      <span className="text-[#d8c8ff] font-semibold">
-                        اپلیکیشن مدیریت و یادآوری دارو (MediTime)
-                      </span>
-                    </div>
-                    <span
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#aa88ff] group-hover:bg-white text-black text-[11px] font-semibold font-mono transition-colors shrink-0"
-                      dir="ltr"
-                    >
-                      <span>meditime.nova-73c9a2.workers.dev</span>
-                      <span>↗</span>
-                    </span>
-                  </div>
-                  <p className="text-[11.5px] leading-[1.7] text-[#c7c7d1]">
-                    دستیار هوشمند و دقیق برای مصرف به‌موقع داروها؛ با آلارم تمام‌صفحه همراه با عکس دارو، حالت سالمند با صدای راهنمای فارسی، تقویم شمسی و مدیریت داروهای خانواده.
-                  </p>
-                </a>
-              </div>
-
-              <ul className="text-[12.5px] leading-[1.8] text-[#dddddd] space-y-1.5 list-inside">
-                <li>• طراحی ربات‌های هوشمند <span className="text-white font-medium">Music Finder</span> و <span className="text-white font-medium">App Finder</span></li>
-                <li>• طراحی و پیاده‌سازی <span className="text-white font-medium">ربات رزرو نوبت و مدیریت هوشمند خدمات</span></li>
-                <li>• توسعه سیستم‌های <span className="text-white font-medium">اتوماسیون چندعاملی با n8n</span> جهت اتصال وب‌سرویس‌ها</li>
-                <li>• طراحی و اجرای وب‌سایت <span className="text-white font-medium">اجاره آنلاین کنسول‌های PS4 و PS5</span></li>
-                <li>• طراحی و استقرار سامانه‌های دیجیتال و ابزارهای کاربردی کسب‌وکار</li>
-              </ul>
-            </section>
+            <ProjectsDrawerSection defaultOpen={activeTab === 'projects'} />
           )}
 
           {/* Section: وبلاگ و مقالات سئو (مجزا از خلاصه رزومه) */}
